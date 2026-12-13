@@ -41,10 +41,13 @@ h1{font:800 clamp(34px,7vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:6px 0
 .days button.off{opacity:.45}
 .days button.on{background:var(--red);border-color:var(--red);color:#fff}
 .days button.td{box-shadow:inset 0 -3px 0 #fff}
+.days .ln,.km{display:none}
+@media(max-width:560px){header::after,.hw>.k,#dt,#ds,.nav>button{display:none}.hw{padding:10px 10px 12px}.km{display:block;font:600 14px/1 "Barlow Condensed",sans-serif;color:#9fc9b0;margin-bottom:8px}.nav{margin-top:0}.days{gap:5px}.days button{min-width:42px;height:48px;padding:4px 5px;border-radius:9px;font-size:11px}.days button b{font-size:17px}.days button.on{min-width:auto;padding:5px 12px;text-align:left}.days button.on .sh{display:none}.days button.on .ln{display:block;font-size:11px;white-space:nowrap}.days button.on .ln b{font-size:18px;color:#fff}}
 </style>
 <header>
   <div class="hw">
     <div class="k">PDC Darts-WM 2026/27 · Alexandra Palace, London</div>
+    <div class="km" id="km">PDC Darts-WM 2026/27</div>
     <h1 id="dt">Spielplan</h1>
     <div class="sub" id="ds"></div>
     <div class="nav">
@@ -151,6 +154,7 @@ function render(){
   const d=parse(cur),day=D[cur];
   document.getElementById('dt').textContent=`${WDL[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}`;
   const tag=keys.filter(k=>D[k]).indexOf(cur);
+  document.getElementById('km').textContent='PDC Darts-WM 2026/27'+(day?' · '+[...new Set(day.map(s=>s.r))].join(' / '):' · Ruhetag');
   document.getElementById('ds').textContent=(cur===today?'Heute · ':'')+(day?`Spieltag ${tag+1} · ${[...new Set(day.map(s=>s.r))].join(' / ')}`:'Ruhetag');
   document.querySelectorAll('.days button').forEach(b=>{b.classList.toggle('on',b.dataset.k===cur);b.setAttribute('aria-current',b.dataset.k===cur?'date':'false')});
   const on=document.querySelector('.days .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
@@ -175,7 +179,7 @@ function render(){
   L.innerHTML=any?h:`<div class="rest"><b>Heute kein Deutscher</b>An diesem Tag ist kein deutscher Spieler im Einsatz.</div>`;
 }
 
-const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'heute':''}</button>`}).join('')};
+const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}"><span class="sh">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'heute':''}</span><span class="ln">${k===today?'heute':WDL[d.getDay()]}<b>${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</b></span></button>`}).join('')};
 chips();
 const fresh=()=>{const t=ymd();if(t!==today){today=t;cur=pick();chips();render()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
