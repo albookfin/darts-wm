@@ -78,6 +78,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .p .c{display:block;font-size:11px;color:var(--mut);font-weight:500}
 .p.g .n{font-weight:800}
 .p.l{opacity:.55}
+.m{position:relative}.m.past{opacity:.5}.m.live{padding-bottom:16px}.ld{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1f8a4c;margin-inline-end:5px;vertical-align:2px;animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.3}}.pg{position:absolute;left:12px;right:12px;bottom:6px;height:4px;border-radius:2px;background:light-dark(#d3e9db,#1e3a2a)}.pg span{display:block;height:4px;border-radius:2px;background:#1f8a4c}
 .f2{display:none}.hu{font-style:normal;display:block;font-size:11px;line-height:1.2}
 .p.st .n{font-weight:800}
 .m.top{border:2px solid var(--red);position:relative;padding-top:32px}
@@ -88,7 +89,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .tbd{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut)}
 .rest{text-align:center;padding:40px 16px;color:var(--mut)}
 .rest b{display:block;font:800 30px "Barlow Condensed",sans-serif;color:var(--ink)}
-@media(max-width:560px){main{padding:12px 10px 8px}.m{grid-template-columns:46px minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:10px 8px}.m.top{padding-top:30px}.tm{font-size:17px}.tm small{font-size:10px}.p{font-size:14px;gap:5px;align-items:flex-start}.p .fl{font-size:16px;margin-top:1px}.p .c{font-size:10px}.sd{font-size:10px}.sc{font-size:19px}.sc.vs{font-size:11px}.ses h2{font-size:21px}.ses span{font-size:12px}.m.top .tl{font-size:11px;left:8px}.m{grid-template-columns:62px minmax(0,1fr) 20px minmax(0,1fr);gap:5px;align-items:center}.tm{font-size:16px;white-space:nowrap;letter-spacing:-.3px}.tm .ca{font-size:10px;color:var(--mut);letter-spacing:0}.tm small{display:none}.p>.fl{display:none}.p .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;letter-spacing:-.2px;display:block}.p .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f2{display:inline;font-size:12px;margin-inline-end:4px}.p.r .n,.p.r .c{text-align:right}.sd{letter-spacing:0}}
+@media(max-width:560px){main{padding:12px 10px 8px}.m{grid-template-columns:46px minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:10px 8px}.m.top{padding-top:30px}.tm{font-size:17px}.tm small{font-size:10px}.p{font-size:14px;gap:5px;align-items:flex-start}.p .fl{font-size:16px;margin-top:1px}.p .c{font-size:10px}.sd{font-size:10px}.sc{font-size:19px}.sc.vs{font-size:11px}.ses h2{font-size:21px}.ses span{font-size:12px}.m.top .tl{font-size:11px;left:8px}.m{grid-template-columns:62px minmax(0,1fr) 20px minmax(0,1fr);gap:5px;align-items:center}.tm{font-size:16px;white-space:nowrap;letter-spacing:-.3px}.tm .ca{font-size:10px;color:var(--mut);letter-spacing:0}.tm small{display:none}.p>.fl{display:none}.p .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;letter-spacing:-.2px;display:block}.p .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f2{display:inline;font-size:12px;margin-inline-end:4px}.p.r .n,.p.r .c{text-align:right}.ld{position:absolute;top:7px;left:7px;width:7px;height:7px;margin:0}.sd{letter-spacing:0}}
 </style>
 <main>
   <div class="bar">
@@ -151,14 +152,16 @@ try{onlyDe=localStorage.getItem('dwm-de')==='1'}catch(e){}
 const pl=(n,cls,lose)=>{const p=P[n]||{c:'',sd:''},c=C[p.c]||['',p.c];const de=p.c==='GER',st=p.sd&&+p.sd<=10;
 return `<div class="p ${cls}${de?' g':''}${st?' st':''}${lose?' l':''}"><span class="fl" title="${esc(c[1])}">${c[0]?flag(c[0]):''}</span><span class="n">${esc(n)}${p.sd?` <span class="sd">(${p.sd})</span>`:''}<span class="c"><span class="fl f2">${c[0]?flag(c[0]):''}</span>${esc(c[1])}</span></span></div>`};
 
+let lastSc=null;
 function render(){
+  const nd=new Date(),nowM=nd.getHours()*60+nd.getMinutes(),isT=cur===today;
   const d=parse(cur),day=D[cur];
   document.getElementById('dt').textContent=`${WDL[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}`;
   const tag=keys.filter(k=>D[k]).indexOf(cur);
   document.getElementById('km').textContent='PDC Darts-WM 2026/27'+(day?' · '+[...new Set(day.map(s=>s.r))].join(' / '):' · Ruhetag');
   document.getElementById('ds').textContent=(cur===today?'Heute · ':'')+(day?`Spieltag ${tag+1} · ${[...new Set(day.map(s=>s.r))].join(' / ')}`:'Ruhetag');
   document.querySelectorAll('.days button').forEach(b=>{b.classList.toggle('on',b.dataset.k===cur);b.setAttribute('aria-current',b.dataset.k===cur?'date':'false')});
-  const on=document.querySelector('.days .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+  if(lastSc!==cur){const on=document.querySelector('.days .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});lastSc=cur}
   document.getElementById('onlyde').setAttribute('aria-pressed',onlyDe);
   const L=document.getElementById('list');
   if(!day){L.innerHTML=`<div class="rest"><b>Kein Spieltag</b>${cur>'2026-12-30'?'Silvester-Pause':'Weihnachtspause'} – weiter geht's am ${cur>'2026-12-30'?'1. Januar':'27. Dezember'}.</div>`;return}
@@ -173,7 +176,8 @@ function render(){
       if(onlyDe&&!de)return;
       const rk=[a,b].map(n=>+(P[n]?.sd||99)).filter(x=>x<=10).sort((x,y)=>x-y);
       const done=sa!=null;
-      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'<span class="ca">ca. </span>':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}</div>`;
+      const [hh,mi]=s.t.split(':').map(Number),stM=hh*60+mi+i*60,lv=isT&&nowM>=stM&&nowM<stM+60,ps=isT&&nowM>=stM+60;
+      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}${lv?' live':''}${ps?' past':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${lv?'<span class="ld" title="läuft laut Plan"></span>':''}${i?'<span class="ca">ca. </span>':''}${addH(s.t,i)}<small>${done?'beendet':lv?'läuft (Plan)':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}${lv?`<span class="pg"><span style="width:${Math.max(3,Math.round((nowM-stM)/60*100))}%"></span></span>`:''}</div>`;
     });
     if(rows){any=true;h+=`<div class="ses"><h2>${lbl} · ${s.t} Uhr</h2><span>${esc(s.r)} · Best of 5 Sätze</span></div>`+rows}
   });
@@ -185,7 +189,7 @@ chips();
 const fresh=()=>{const t=ymd();if(t!==today){today=t;cur=pick();chips();render()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 window.addEventListener('focus',fresh);
-setInterval(fresh,60000);
+setInterval(()=>{fresh();if(cur===today)render()},60000);
 document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;render()}});
 const step=n=>{const i=keys.indexOf(cur)+n;if(i>=0&&i<keys.length){cur=keys[i];render()}};
 document.getElementById('pv').addEventListener('click',()=>step(-1));
