@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darts-WM Spielplan</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#0c1510">
+<meta name="claude:search" content="Tagesspielplan der Darts-Weltmeisterschaft 2026/27 im Ally Pally. Oben steht der aktuelle Tag, darunter jede Begegnung mit Uhrzeit in deutscher Zeit, Länderflaggen und Ergebnissen; deutsche Spieler sind fett hervorgehoben. Dunkles Dartboard-Design mit Tagesleiste zum Durchblättern, ähnlich einer Sport-Ergebnis-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0c1510);--card:light-dark(#fff,#13211a);--ink:light-dark(#0c1510,#eef3ef);--mut:light-dark(#5b6b62,#93a69a);--line:light-dark(#dfe6e1,#22362b);--red:#d7263d;--grn:#1f8a4c;--de:light-dark(#fff6d6,#2a2610);--deb:#e8b500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.fl{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:20px;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--deb);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0c1510;color:#fff;position:relative;overflow:hidden;border-bottom:6px solid var(--red)}
+header::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(#d7263d 0 18deg,#1f8a4c 18deg 36deg);opacity:.9;mask:radial-gradient(circle,transparent 0 38%,#000 39% 47%,transparent 48% 62%,#000 63% 70%,transparent 71%)}
+.hw{max-width:860px;margin:0 auto;padding:22px 16px 18px;position:relative;z-index:1}
+.k{font:600 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#9fc9b0}
+h1{font:800 clamp(34px,7vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:6px 0 4px}
+.sub{color:#cfe0d5;font-size:15px}
+.nav{display:flex;gap:8px;align-items:center;margin-top:16px}
+.nav>button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #2f4a3b;background:#13211a;color:#fff;font-size:20px}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;scroll-snap-align:center;min-width:64px;height:62px;border-radius:12px;border:1px solid #2f4a3b;background:#13211a;color:#cfe0d5;font-size:12px;line-height:1.2;padding:6px 10px}
+.days button b{display:block;font:800 19px/1 "Barlow Condensed",sans-serif;color:#fff}
+.days button.we{background:#2a2610;border-color:#e8b500;color:#ffe08a}
+.days button.we b{color:#ffd23f}
+.days button.off{opacity:.45}
+.days button.on{background:var(--red);border-color:var(--red);color:#fff}
+.days button.td{box-shadow:inset 0 -3px 0 #fff}
+</style>
+<header>
+  <div class="hw">
+    <div class="k">PDC Darts-WM 2026/27 · Alexandra Palace, London</div>
+    <h1 id="dt">Spielplan</h1>
+    <div class="sub" id="ds"></div>
+    <div class="nav">
+      <button id="pv" aria-label="Vorheriger Tag">‹</button>
+      <div class="days" id="days"></div>
+      <button id="nx" aria-label="Nächster Tag">›</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.tg[aria-pressed=true]{background:var(--deb);border-color:var(--deb);color:#1a1400}
+.lg{font-size:13px;color:var(--mut)}
+.lg b{color:var(--ink)}
+.ses{margin:18px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ses h2{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
+.ses span{color:var(--mut);font-size:14px}
+.m{display:grid;grid-template-columns:62px minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.m.de{background:var(--de);border-color:var(--deb)}
+.tm{font:800 20px/1 "Barlow Condensed",sans-serif}
+.tm small{display:block;font:500 11px/1.3 Inter,sans-serif;color:var(--mut)}
+.p{display:flex;align-items:center;gap:8px;font-size:15px}
+.p.r{flex-direction:row-reverse;text-align:right}
+.p .n{overflow-wrap:anywhere;line-height:1.25}
+.p .c{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.p.g .n{font-weight:800}
+.p.l{opacity:.55}
+.p.st .n{font-weight:800}
+.m.top{border:2px solid var(--red);position:relative;padding-top:32px}
+.m.top .tl{position:absolute;top:0;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px}
+.sd{font-size:11px;color:var(--mut);font-weight:600}
+.sc{text-align:center;font:800 22px/1 "Barlow Condensed",sans-serif}
+.sc.vs{font:600 13px Inter,sans-serif;color:var(--mut)}
+.tbd{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut)}
+.rest{text-align:center;padding:40px 16px;color:var(--mut)}
+.rest b{display:block;font:800 30px "Barlow Condensed",sans-serif;color:var(--ink)}
+@media(max-width:560px){.m{grid-template-columns:minmax(0,1fr) 54px;grid-template-areas:"t t" "a s1" "b s2";row-gap:6px}.m .tm{grid-area:t;display:flex;gap:8px;align-items:baseline}.m .tm small{display:inline}.p,.p.r{flex-direction:row;text-align:left}.m .pa{grid-area:a}.m .pb{grid-area:b}.sc{display:none}.m .s1{grid-area:s1}.m .s2{grid-area:s2}}
+.s1,.s2{display:none;text-align:right;font:800 22px/1 "Barlow Condensed",sans-serif}
+@media(max-width:560px){.s1,.s2{display:block}}
+</style>
+<main>
+  <div class="bar">
+    <button class="tg" id="onlyde" aria-pressed="false"><span class="fl">🇩🇪</span> Nur Spiele mit Deutschen</button>
+    <span class="lg">Uhrzeiten in deutscher Zeit · <b>fett</b> = Deutscher · <span style="color:var(--red);font-weight:700">rot umrandet</span> = Top 10</span>
+  </div>
+  <div id="list"></div>
+</main>
+
+<style>
+footer{max-width:860px;margin:0 auto;padding:12px 16px 40px;color:var(--mut);font-size:13px}
+footer a{color:inherit}
+</style>
+<footer>
+  <p>Stand: 13.12.2026, 12 Uhr. Erstes Spiel einer Session zur Startzeit, folgende Spiele mit „ca.“ geschätzt (rund 1 Stunde pro Spiel). Paarungen ab Runde 2 werden nach der 1. Runde ausgelost bzw. ergeben sich aus dem Tableau.</p>
+  <p>Quellen: <a href="https://www.thestatszone.com/2026-27-pdc-world-darts-championship-tournament-page-draw-fixtures-results-statistics-245912">The Stats Zone</a>, <a href="https://www.sportinglife.com/darts/news/pdc-world-darts-championship-2027-draw-schedule-betting-odds-results-and-live-sky-sports-tv-coverage-for-the-ally-pally-showpiece/235778">Sporting Life</a>, <a href="https://mastercaller.com/tournaments/pdc-world-championship/2027">Mastercaller</a>.</p>
+</footer>
+
+<script>
+{
+const C={ENG:['gb-eng','England'],SCO:['gb-sct','Schottland'],WAL:['gb-wls','Wales'],NIR:['gb','Nordirland'],IRL:['ie','Irland'],GER:['de','Deutschland'],NED:['nl','Niederlande'],BEL:['be','Belgien'],AUT:['at','Österreich'],POL:['pl','Polen'],LAT:['lv','Lettland'],LTU:['lt','Litauen'],CZE:['cz','Tschechien'],SWE:['se','Schweden'],NOR:['no','Norwegen'],ESP:['es','Spanien'],POR:['pt','Portugal'],HUN:['hu','Ungarn'],TUR:['tr','Türkei'],USA:['us','USA'],CAN:['ca','Kanada'],ARG:['ar','Argentinien'],JPN:['jp','Japan'],CHN:['cn','China'],HKG:['hk','Hongkong'],MAC:['mo','Macau'],PHI:['ph','Philippinen'],IND:['in','Indien'],AUS:['au','Australien'],NZL:['nz','Neuseeland'],KEN:['ke','Kenia'],RSA:['za','Südafrika']};
+const flag=c=>{if(c.startsWith('gb-'))return String.fromCodePoint(0x1F3F4,...[...('gb'+c.slice(3))].map(x=>0xE0000+x.charCodeAt(0)),0xE007F);return String.fromCodePoint(...[...c.toUpperCase()].map(x=>0x1F1A5+x.charCodeAt(0)))};
+
+const PL=`Luke Littler|ENG|1;Gian van Veen|NED|2;Gerwyn Price|WAL|3;Luke Humphries|ENG|4;Jonny Clayton|WAL|5;Michael van Gerwen|NED|6;Ross Smith|ENG|7;James Wade|ENG|8;Nathan Aspinall|ENG|9;Stephen Bunting|ENG|10;Wessel Nijman|NED|11;Martin Schindler|GER|12;Josh Rock|NIR|13;Ryan Searle|ENG|14;Danny Noppert|NED|15;Chris Dobey|ENG|16;Kevin Doets|NED|17;Gary Anderson|SCO|18;Luke Woodhouse|ENG|19;Jermaine Wattimena|NED|20;Krzysztof Ratajski|POL|21;Damon Heta|AUS|22;Dirk van Duijvenbode|NED|23;Rob Cross|ENG|24;Cameron Menzies|SCO|25;Niels Zonneveld|NED|26;Ryan Joyce|ENG|27;Andrew Gilding|ENG|28;William O'Connor|IRL|29;Niko Springer|GER|30;Daryl Gurney|NIR|31;Joe Cullen|ENG|32;Dave Chisnall|ENG;Ricardo Pietreczko|GER;Mike De Decker|BEL;Peter Wright|SCO;Michael Smith|ENG;Karel Sedlacek|CZE;Justin Hood|ENG;Jeffrey de Graaf|SWE;Cristo Reyes|ESP;Sebastian Bialecki|POL;Kim Huybrechts|BEL;Beau Greaves|ENG;Maik Kuivenhoven|NED;Charlie Manby|ENG;Richard Veenstra|NED;Tom Bissell|ENG;Mickey Mansell|NIR;Brendan Dolan|NIR;Tom Sykes|ENG;Mensur Suljovic|AUT;Tommy Morris|ENG;Rob Owen|WAL;Gabriel Clemens|GER;Max Hopp|GER;Keane Barry|IRL;Bradley Brooks|ENG;Callan Rydz|ENG;James Hurrell|ENG;Connor Scutt|ENG;Joe Hunt|ENG;Madars Razma|LAT;Alan Soutar|SCO;Darius Labanauskas|LTU;Scott Williams|ENG;Ritchie Edhouse|ENG;Christian Kist|NED;Mario Vandenbogaerde|BEL;Darryl Pilgrim|ENG;Jimmy van Schie|NED;Ian White|ENG;Raymond van Barneveld|NED;Lukas Wenig|GER;Jim Long|CAN;Adam Gawlas|CZE;Alexander Merkx|NED;Owen Bates|ENG;Jurjen van der Velde|NED;Henry Coates|ENG;Cam Crabtree|ENG;Jamai van den Herik|NED;Jack Drayton|ENG;Leon Weber|GER;Derek Coulson|WAL;Daniel Klose|GER;Archie Self|ENG;Lisa Ashton|ENG;Fallon Sherrock|ENG;Gemma Hayter|ENG;Vicky Pruim|SWE;Motomu Sakai|JPN;Lihao Wen|CHN;Nitin Kumar|IND;Paolo Nebrida|PHI;Kam Weng Cheng|MAC;Ryuta Arihara|JPN;Christian Perez|PHI;Haruki Muramatsu|JPN;Lok Yin Lee|HKG;Man Lok Leung|HKG;Stef Kosters|NED;Jose Marques|POR;Kaya Baysal|TUR;David Fidler|CZE;Dawid Herberg|POL;Paul Krohne|GER;Andras Borbely|HUN;Carl Wilson|ENG;Gary Mawson|USA;David Cameron|CAN;Adam Sevada|USA;Fred Krueger|USA;Brayden Hall|CAN;Jesus Salate|ARG;Anton Ostlund|SWE;Daniel Larsson|SWE;Cor Dekker|NOR;Mal Cuming|AUS;Raymond Smith|AUS;Brody Klinge|AUS;Ben Robb|NZL;David Munyua|KEN;Rudie van Staden|RSA;Ricky Evans|ENG;Jeffrey de Zwaan|NED;Greg Ritchie|SCO;Rusty-Jake Rodriguez|AUT`;
+const P={};PL.split(';').forEach(s=>{const[n,c,sd]=s.split('|');P[n]={c,sd}});
+
+// Spiele: "Spieler A - Spieler B [Sätze A:B]"
+const A='13:30',E='20:00';
+const S=(t,r,m)=>({t,r,m}),T=(t,r,n)=>({t,r,n});
+const D={
+'2026-12-11':[S(E,'1. Runde',['Joe Cullen-Tommy Morris 3:1','Max Hopp-Greg Ritchie 3:2','Luke Littler-Christian Kist 3:0','Jeffrey de Graaf-David Fidler 3:0'])],
+'2026-12-12':[S(A,'1. Runde',['Scott Williams-Jeffrey de Zwaan 3:0','Cameron Menzies-Jack Drayton 0:3','Callan Rydz-Kaya Baysal 3:0','Wessel Nijman-Jamai van den Herik 3:2']),S(E,'1. Runde',['Maik Kuivenhoven-Adam Sevada 2:3','Niels Zonneveld-Gary Mawson 3:0','James Wade-Beau Greaves 0:3','Gabriel Clemens-Mal Cuming 3:2'])],
+'2026-12-13':[S(A,'1. Runde',['Ian White-Kam Weng Cheng','Connor Scutt-Carl Wilson','Andrew Gilding-Lok Yin Lee','Chris Dobey-Cor Dekker']),S(E,'1. Runde',['Madars Razma-Paolo Nebrida','Lukas Wenig-Vicky Pruim','Gian van Veen-Fred Krueger','Gary Anderson-Jurjen van der Velde'])],
+'2026-12-14':[S(E,'1. Runde',['Kim Huybrechts-Haruki Muramatsu','Rob Cross-Derek Coulson','Ross Smith-Rusty-Jake Rodriguez','Michael Smith-Brody Klinge'])],
+'2026-12-15':[S(A,'1. Runde',['Justin Hood-Daniel Larsson','Daryl Gurney-Andras Borbely','Alan Soutar-Alexander Merkx','Ryan Searle-Tom Sykes']),S(E,'1. Runde',['Cristo Reyes-Archie Self','James Hurrell-Charlie Manby','Jonny Clayton-Joe Hunt','Damon Heta-Anton Ostlund'])],
+'2026-12-16':[S(A,'1. Runde',['Sebastian Bialecki-Christian Perez','Rob Owen-David Cameron','Kevin Doets-Dawid Herberg','Josh Rock-Adam Gawlas']),S(E,'1. Runde',['Karel Sedlacek-David Munyua','Raymond van Barneveld-Gemma Hayter','Luke Humphries-Owen Bates','Niko Springer-Tom Bissell'])],
+'2026-12-17':[S(A,'1. Runde',['Mensur Suljovic-Stef Kosters','Ritchie Edhouse-Darius Labanauskas','Dirk van Duijvenbode-Rudie van Staden','Stephen Bunting-Motomu Sakai']),S(E,'1. Runde',['Bradley Brooks-Paul Krohne','Jermaine Wattimena-Jesus Salate','Gerwyn Price-Raymond Smith','Ricky Evans-Darryl Pilgrim'])],
+'2026-12-18':[S(A,'1. Runde',['Brendan Dolan-Ryuta Arihara','Ryan Joyce-Leon Weber','Peter Wright-Henry Coates','Martin Schindler-Mario Vandenbogaerde']),S(E,'1. Runde',['Mickey Mansell-Cam Crabtree','Keane Barry-Fallon Sherrock','Michael van Gerwen-Jose Marques',"William O'Connor-Lihao Wen"])],
+'2026-12-19':[S(A,'1. Runde',['Richard Veenstra-Man Lok Leung','Dave Chisnall-Lisa Ashton','Krzysztof Ratajski-Jim Long','Danny Noppert-Brayden Hall']),S(E,'1. Runde',['Mike De Decker-Nitin Kumar','Ricardo Pietreczko-Daniel Klose','Nathan Aspinall-Jimmy van Schie','Luke Woodhouse-Ben Robb'])],
+'2026-12-20':[T(A,'2. Runde',4),T(E,'2. Runde',4)],'2026-12-21':[T(A,'2. Runde',4),T(E,'2. Runde',4)],'2026-12-22':[T(A,'2. Runde',4),T(E,'2. Runde',4)],'2026-12-23':[T(A,'2. Runde',4),T(E,'2. Runde',4)],
+'2026-12-24':null,'2026-12-25':null,'2026-12-26':null,
+'2026-12-27':[T(A,'3. Runde',3),T(E,'3. Runde',3)],'2026-12-28':[T(A,'3. Runde',3),T(E,'3. Runde',3)],'2026-12-29':[T(A,'3. Runde',3),T(E,'Achtelfinale',3)],'2026-12-30':[T(A,'Achtelfinale',3),T(E,'Achtelfinale',3)],
+'2026-12-31':null,
+'2027-01-01':[T(A,'Viertelfinale',2),T(E,'Viertelfinale',2)],'2027-01-02':[T('20:30','Halbfinale',2)],'2027-01-03':[T('21:00','Finale',1)]
+};
+const keys=Object.keys(D);
+
+const pad=n=>String(n).padStart(2,'0');
+const ymd=()=>{const n=new Date();return `${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`};
+let today=ymd();
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addH=(t,h)=>{const[a,b]=t.split(':').map(Number);return pad(a+h)+':'+pad(b)};
+const pick=()=>keys.includes(today)?today:(today<keys[0]?keys[0]:today>keys.at(-1)?keys.at(-1):keys.find(k=>k>today));
+let cur=pick();
+let onlyDe=false;
+try{onlyDe=localStorage.getItem('dwm-de')==='1'}catch(e){}
+
+const pl=(n,cls,lose)=>{const p=P[n]||{c:'',sd:''},c=C[p.c]||['',p.c];const de=p.c==='GER',st=p.sd&&+p.sd<=10;
+return `<div class="p ${cls}${de?' g':''}${st?' st':''}${lose?' l':''}"><span class="fl" title="${esc(c[1])}">${c[0]?flag(c[0]):''}</span><span class="n">${esc(n)}${p.sd?` <span class="sd">(${p.sd})</span>`:''}<span class="c">${esc(c[1])}</span></span></div>`};
+
+function render(){
+  const d=parse(cur),day=D[cur];
+  document.getElementById('dt').textContent=`${WDL[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}`;
+  const tag=keys.filter(k=>D[k]).indexOf(cur);
+  document.getElementById('ds').textContent=(cur===today?'Heute · ':'')+(day?`Spieltag ${tag+1} · ${[...new Set(day.map(s=>s.r))].join(' / ')}`:'Ruhetag');
+  document.querySelectorAll('.days button').forEach(b=>{b.classList.toggle('on',b.dataset.k===cur);b.setAttribute('aria-current',b.dataset.k===cur?'date':'false')});
+  const on=document.querySelector('.days .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+  document.getElementById('onlyde').setAttribute('aria-pressed',onlyDe);
+  const L=document.getElementById('list');
+  if(!day){L.innerHTML=`<div class="rest"><b>Kein Spieltag</b>${cur>'2026-12-30'?'Silvester-Pause':'Weihnachtspause'} – weiter geht's am ${cur>'2026-12-30'?'1. Januar':'27. Dezember'}.</div>`;return}
+  let h='',any=false;
+  day.forEach(s=>{
+    const lbl=s.t<'17:00'?'Nachmittag':'Abend';
+    if(s.n){if(onlyDe)return;h+=`<div class="ses"><h2>${lbl} · ${s.t} Uhr</h2><span>${esc(s.r)}</span></div><div class="tbd">${s.n} ${s.n>1?'Spiele':'Spiel'} – Paarungen und Reihenfolge stehen noch nicht fest.</div>`;any=true;return}
+    let rows='';
+    s.m.forEach((x,i)=>{
+      const mm=x.match(/^(.*?)-(.*?)(?: (\d):(\d))?$/),a=mm[1],b=mm[2],sa=mm[3],sb=mm[4];
+      const de=P[a]?.c==='GER'||P[b]?.c==='GER';
+      if(onlyDe&&!de)return;
+      const rk=[a,b].map(n=>+(P[n]?.sd||99)).filter(x=>x<=10).sort((x,y)=>x-y);
+      const done=sa!=null;
+      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'ca. ':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}${done?`<div class="s1">${sa}</div><div class="s2">${sb}</div>`:''}</div>`;
+    });
+    if(rows){any=true;h+=`<div class="ses"><h2>${lbl} · ${s.t} Uhr</h2><span>${esc(s.r)} · Best of 5 Sätze</span></div>`+rows}
+  });
+  L.innerHTML=any?h:`<div class="rest"><b>Heute kein Deutscher</b>An diesem Tag ist kein deutscher Spieler im Einsatz.</div>`;
+}
+
+const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'heute':''}</button>`}).join('')};
+chips();
+const fresh=()=>{const t=ymd();if(t!==today){today=t;cur=pick();chips();render()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
+window.addEventListener('focus',fresh);
+setInterval(fresh,60000);
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;render()}});
+const step=n=>{const i=keys.indexOf(cur)+n;if(i>=0&&i<keys.length){cur=keys[i];render()}};
+document.getElementById('pv').addEventListener('click',()=>step(-1));
+document.getElementById('nx').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.getElementById('onlyde').addEventListener('click',()=>{onlyDe=!onlyDe;try{localStorage.setItem('dwm-de',onlyDe?'1':'0')}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>
