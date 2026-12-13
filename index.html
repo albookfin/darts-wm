@@ -42,7 +42,7 @@ h1{font:800 clamp(34px,7vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:6px 0
 .days button.on{background:var(--red);border-color:var(--red);color:#fff}
 .days button.td{box-shadow:inset 0 -3px 0 #fff}
 .days .ln,.km{display:none}
-@media(max-width:560px){header::after,.hw>.k,#dt,#ds,.nav>button{display:none}.hw{padding:10px 10px 12px}.km{display:block;font:600 14px/1 "Barlow Condensed",sans-serif;color:#9fc9b0;margin-bottom:8px}.nav{margin-top:0}.days{gap:6px}.days button{min-width:54px;height:60px;padding:5px 6px;border-radius:11px;font-size:13px}.days button b{font-size:22px}.days button.on{min-width:auto;padding:5px 12px;text-align:left}.days button.on .sh{display:none}.days button.on .ln{display:block;font-size:12px;white-space:nowrap}.days button.on .ln b{font-size:20px;color:#fff}}
+@media(max-width:560px){header::after,.hw>.k,#dt,#ds,.nav>button{display:none}.hw{padding:10px 10px 12px}.km{display:block;font:600 14px/1 "Barlow Condensed",sans-serif;color:#9fc9b0;margin-bottom:8px}.nav{margin-top:0}.days{gap:6px}.days button{min-width:60px;height:68px;padding:6px;border-radius:12px;font-size:14px}.days button b{font-size:25px}.days .hu{display:block;font-size:10px;line-height:1.1}.days button.on{min-width:auto;padding:5px 12px;text-align:left}.days button.on .sh{display:none}.days button.on .ln{display:block;font-size:12px;white-space:nowrap}.days button.on .ln b{font-size:23px;color:#fff}}
 </style>
 <header>
   <div class="hw">
@@ -78,6 +78,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .p .c{display:block;font-size:11px;color:var(--mut);font-weight:500}
 .p.g .n{font-weight:800}
 .p.l{opacity:.55}
+.f2{display:none}.hu{font-style:normal}
 .p.st .n{font-weight:800}
 .m.top{border:2px solid var(--red);position:relative;padding-top:32px}
 .m.top .tl{position:absolute;top:0;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px}
@@ -87,7 +88,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .tbd{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut)}
 .rest{text-align:center;padding:40px 16px;color:var(--mut)}
 .rest b{display:block;font:800 30px "Barlow Condensed",sans-serif;color:var(--ink)}
-@media(max-width:560px){main{padding:12px 10px 8px}.m{grid-template-columns:46px minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:10px 8px}.m.top{padding-top:30px}.tm{font-size:17px}.tm small{font-size:10px}.p{font-size:14px;gap:5px;align-items:flex-start}.p .fl{font-size:16px;margin-top:1px}.p .c{font-size:10px}.sd{font-size:10px}.sc{font-size:19px}.sc.vs{font-size:11px}.ses h2{font-size:21px}.ses span{font-size:12px}.m.top .tl{font-size:11px;left:8px}}
+@media(max-width:560px){main{padding:12px 10px 8px}.m{grid-template-columns:46px minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:10px 8px}.m.top{padding-top:30px}.tm{font-size:17px}.tm small{font-size:10px}.p{font-size:14px;gap:5px;align-items:flex-start}.p .fl{font-size:16px;margin-top:1px}.p .c{font-size:10px}.sd{font-size:10px}.sc{font-size:19px}.sc.vs{font-size:11px}.ses h2{font-size:21px}.ses span{font-size:12px}.m.top .tl{font-size:11px;left:8px}.m{grid-template-columns:62px minmax(0,1fr) 20px minmax(0,1fr);gap:5px;align-items:center}.tm{font-size:16px;white-space:nowrap;letter-spacing:-.3px}.tm .ca{font-size:10px;color:var(--mut);letter-spacing:0}.tm small{display:none}.p>.fl{display:none}.p .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;letter-spacing:-.2px;display:block}.p .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.f2{display:inline;font-size:12px;margin-inline-end:4px}.p.r .n,.p.r .c{text-align:right}.sd{letter-spacing:0}}
 </style>
 <main>
   <div class="bar">
@@ -148,7 +149,7 @@ let onlyDe=false;
 try{onlyDe=localStorage.getItem('dwm-de')==='1'}catch(e){}
 
 const pl=(n,cls,lose)=>{const p=P[n]||{c:'',sd:''},c=C[p.c]||['',p.c];const de=p.c==='GER',st=p.sd&&+p.sd<=10;
-return `<div class="p ${cls}${de?' g':''}${st?' st':''}${lose?' l':''}"><span class="fl" title="${esc(c[1])}">${c[0]?flag(c[0]):''}</span><span class="n">${esc(n)}${p.sd?` <span class="sd">(${p.sd})</span>`:''}<span class="c">${esc(c[1])}</span></span></div>`};
+return `<div class="p ${cls}${de?' g':''}${st?' st':''}${lose?' l':''}"><span class="fl" title="${esc(c[1])}">${c[0]?flag(c[0]):''}</span><span class="n">${esc(n)}${p.sd?` <span class="sd">(${p.sd})</span>`:''}<span class="c"><span class="fl f2">${c[0]?flag(c[0]):''}</span>${esc(c[1])}</span></span></div>`};
 
 function render(){
   const d=parse(cur),day=D[cur];
@@ -172,14 +173,14 @@ function render(){
       if(onlyDe&&!de)return;
       const rk=[a,b].map(n=>+(P[n]?.sd||99)).filter(x=>x<=10).sort((x,y)=>x-y);
       const done=sa!=null;
-      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'ca. ':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}</div>`;
+      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'<span class="ca">ca. </span>':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}</div>`;
     });
     if(rows){any=true;h+=`<div class="ses"><h2>${lbl} · ${s.t} Uhr</h2><span>${esc(s.r)} · Best of 5 Sätze</span></div>`+rows}
   });
   L.innerHTML=any?h:`<div class="rest"><b>Heute kein Deutscher</b>An diesem Tag ist kein deutscher Spieler im Einsatz.</div>`;
 }
 
-const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}"><span class="sh">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'heute':''}</span><span class="ln">${k===today?'heute':WDL[d.getDay()]}<b>${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</b></span></button>`}).join('')};
+const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}"><span class="sh">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'<i class="hu">heute</i>':''}</span><span class="ln">${k===today?'heute':WDL[d.getDay()]}<b>${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</b></span></button>`}).join('')};
 chips();
 const fresh=()=>{const t=ymd();if(t!==today){today=t;cur=pick();chips();render()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
