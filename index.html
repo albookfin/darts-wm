@@ -78,7 +78,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .p .c{display:block;font-size:11px;color:var(--mut);font-weight:500}
 .p.g .n{font-weight:800}
 .p.l{opacity:.55}
-.f2{display:none}.hu{font-style:normal}
+.f2{display:none}.hu{font-style:normal;display:block;font-size:11px;line-height:1.2}
 .p.st .n{font-weight:800}
 .m.top{border:2px solid var(--red);position:relative;padding-top:32px}
 .m.top .tl{position:absolute;top:0;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:0 0 8px 8px}
@@ -180,7 +180,7 @@ function render(){
   L.innerHTML=any?h:`<div class="rest"><b>Heute kein Deutscher</b>An diesem Tag ist kein deutscher Spieler im Einsatz.</div>`;
 }
 
-const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}"><span class="sh">${WD[d.getDay()]}<b>${d.getDate()}.</b>${k===today?'<i class="hu">heute</i>':''}</span><span class="ln">${k===today?'heute':WDL[d.getDay()]}<b>${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</b></span></button>`}).join('')};
+const chips=()=>{document.getElementById('days').innerHTML=keys.map(k=>{const d=parse(k);return `<button data-k="${k}" class="${D[k]?'':'off'}${d.getDay()%6===0?' we':''}${k===today?' td':''}"><span class="sh">${WD[d.getDay()]}<b>${d.getDate()}.</b><i class="hu">${k===today?'heute':'&nbsp;'}</i></span><span class="ln">${k===today?'heute':WDL[d.getDay()]}<b>${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</b></span></button>`}).join('')};
 chips();
 const fresh=()=>{const t=ymd();if(t!==today){today=t;cur=pick();chips();render()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
