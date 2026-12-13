@@ -15,7 +15,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.fl{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:20px;line-height:1}
+.fl{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;display:inline-block;flex:none;font-size:20px;line-height:1}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--deb);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -84,9 +84,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 8px}
 .tbd{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mut)}
 .rest{text-align:center;padding:40px 16px;color:var(--mut)}
 .rest b{display:block;font:800 30px "Barlow Condensed",sans-serif;color:var(--ink)}
-@media(max-width:560px){.m{grid-template-columns:minmax(0,1fr) 54px;grid-template-areas:"t t" "a s1" "b s2";row-gap:6px}.m .tm{grid-area:t;display:flex;gap:8px;align-items:baseline}.m .tm small{display:inline}.p,.p.r{flex-direction:row;text-align:left}.m .pa{grid-area:a}.m .pb{grid-area:b}.sc{display:none}.m .s1{grid-area:s1}.m .s2{grid-area:s2}}
-.s1,.s2{display:none;text-align:right;font:800 22px/1 "Barlow Condensed",sans-serif}
-@media(max-width:560px){.s1,.s2{display:block}}
+@media(max-width:560px){main{padding:12px 10px 8px}.m{grid-template-columns:46px minmax(0,1fr) 30px minmax(0,1fr);gap:6px;padding:10px 8px}.m.top{padding-top:30px}.tm{font-size:17px}.tm small{font-size:10px}.p{font-size:14px;gap:5px;align-items:flex-start}.p .fl{font-size:16px;margin-top:1px}.p .c{font-size:10px}.sd{font-size:10px}.sc{font-size:19px}.sc.vs{font-size:11px}.ses h2{font-size:21px}.ses span{font-size:12px}.m.top .tl{font-size:11px;left:8px}}
 </style>
 <main>
   <div class="bar">
@@ -170,7 +168,7 @@ function render(){
       if(onlyDe&&!de)return;
       const rk=[a,b].map(n=>+(P[n]?.sd||99)).filter(x=>x<=10).sort((x,y)=>x-y);
       const done=sa!=null;
-      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'ca. ':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}${done?`<div class="s1">${sa}</div><div class="s2">${sb}</div>`:''}</div>`;
+      rows+=`<div class="m${de?' de':''}${rk.length?' top':''}">${rk.length?`<span class="tl">★ Topspiel · ${rk.map(x=>'Nr. '+x).join(' vs ')} der Welt</span>`:''}<div class="tm">${i?'ca. ':''}${addH(s.t,i)}<small>${done?'beendet':'Uhr'}</small></div>${pl(a,'pa',done&&+sa<+sb)}<div class="sc${done?'':' vs'}">${done?`${sa}:${sb}`:'vs'}</div>${pl(b,'r pb',done&&+sb<+sa)}</div>`;
     });
     if(rows){any=true;h+=`<div class="ses"><h2>${lbl} · ${s.t} Uhr</h2><span>${esc(s.r)} · Best of 5 Sätze</span></div>`+rows}
   });
